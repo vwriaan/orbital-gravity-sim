@@ -5,7 +5,8 @@ PROPRIETARY LICENSE — NO PERMISSION TO COPY, MODIFY, OR REDISTRIBUTE
 1. Ownership
 This software, its source code, documentation, and associated assets are the
 exclusive intellectual property of Riaan van Wyk ("Author"). All copyright and
-intellectual property rights are strictly reserved by the Author.
+intellectual property rights are strictly reserved by the Author, in perpetuity 
+throughout the known universe.
 
 2. Prohibited Actions
 Without prior express written permission from the Author, you may NOT:
