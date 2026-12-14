@@ -3,7 +3,7 @@
 Presentation: [📄 View Full Presentation](https://riaanvanwyk.vercel.app/p?GraviSim_Presentation)
 <br><br>
 ![Python Version](https://img.shields.io/badge/python-3.12%2B-blue)
-![License](https://img.shields.io/badge/License-BUSL--1.1-blue.svg)
+[![License: PolyForm Strict 1.0.0](https://img.shields.io/badge/License-PolyForm_Strict_1.0.0-red.svg)](https://polyformproject.org/licenses/strict/1.0.0/)
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 
 #### Description:
