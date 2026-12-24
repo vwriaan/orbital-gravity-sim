@@ -6,6 +6,12 @@ Presentation: [📄 View Full Presentation](https://riaanvanwyk.vercel.app/p?Gra
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](./LICENSE.txt)
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 
+##### How To Run GraviSim: Quick Guide 
+You will need to have Python 3.12 - 3.15 on your system. Then download the zip of this GitHub repo. Extract it and go inside the `src` folder. Then, initially run<br>
+`python app.py --build` (this will install all of the necessary packages for the program to be able to run and make a `venv` folder)<br>
+After it has finished, run:<br>
+`python app.py --run` to run GraviSim.
+
 #### Description:
 
 ##### 1. Introduction 
