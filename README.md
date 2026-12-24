@@ -22,36 +22,32 @@ There was several reasons for this choice, the first because if i wanted to impl
 My custom Per-Pixel CPU renderer is also not as suitable as `tkinter` for rendering sub-menus.
 
 ##### 3. Core Physics engine Mathematics 
-This paragraph is focussing entirely on the `Update_coords_and_vel()` function, since that is basically the entire physics engine. The first part of the function just uses Pythagoras' theorem to determine the distance between the 2 planets/objects, then, if the distance is smaller than 1 unit 1 make it 1 unit, otherwise I risk a `ZeroDivisionError` or very unpredictable behaviour, especially in the preset where the balls are flying directly towards eachother. Then I use a version of Newton's Universal Gravitation Law, except with much less power since the program does not understand Newton units. The `velocity_pull` and  `total_force` ideas you will not find in any Newtonian textbook, this is just some custom python code to determine the change in velocity from the force between the objects, which I did not use any real formula for; I just experimented until it worked. I also used the unit vector approach, although I also do not have much expererience working with it, but it is less complex than using Sin() and Cos() to determine the force magnitudes. Then I just update the 4 variables, the x and y coordinate of the first and second object, as well as the velocity for both objects. 
+This paragraph is focussing entirely on the Physics.py file, since that is basically the entire physics engine. Originally I was using trigonometry to vectorize all the forces independantly and then put them back together, but this was a complex method. 
+DetermineDistances function essentially takes in 2 `Planet` classes and calculates the x, y, and single-vector distances between them seperately. The function returns a `dict` with the 3 values for easy access later.
+The ComputeForce() function takes in 2 `Planet` classes and a “G” value (the Gravity constant). The function is the embodiment of the F = G * m1 * m2 / r^2 formula which calculates the gravitational force between 2 bodies in space. I added dampening if the bodies are too close,  otherwise I risk a `ZeroDivisionError` or very unpredictable behaviour, especially in the preset where the balls are flying directly towards eachother. 
+We also only return one force, because The Fx and Fy forces do not work independantly.
+
+In the ApplyForce() function, which takes in 2 `Planet` classes and one Force, we use DetermineDistances() function to get all 3 distances again (x, y, single-vector). Then, to work out the individual forces Fx and Fy, we use a trick. Fx is equal to Total force * Cosine(theta), but Cosine theta is just `X / r`, otherwise said as the distance in the x-direction divided by the single-vector distance. Repeating this with `Y / r`, we can get  both values Fx and Fy without using trigonometry.
+Then, we update the velocities of both planets via the formula v=\frac{F}{m}t, where t is constant and falls away. 
+The UpdatePosition() function simply adds the velocity to the x and y coordinates of the given Planet.
+
 ##### 3. Installation, Prerequisites, and Execution:
-You'll need Python, and if between versions 3.8 - 3.12, also `pip install pygame`. If above v. 3.12, use `pip install pygame-ce`. Your python `tkinter` module should also be installed. If on Windows 7+, you can just double-click the `start.bat` file. If not on Windows, manually launch `python3 project.py` from the Terminal.
+You'll need Python, and between versions 3.12 and 3.15. Your python `tkinter` module should also be installed. Then download the zip of this GitHub repo. Extract it and go inside the `src` folder. Then, initially run<br>
+`python app.py --build` (this will install all of the necessary packages for the program to be able to run and make a `venv` folder)<br>
+After it has finished, run:<br>
+`python app.py --run` to run GraviSim.
 
 ##### 4. Usage 
-When the `project.py` is open, Preset 1 will be loaded an a menu of `File | Options` will be at the top. To exit the program, either use File-> Exit , or The 'x' button on your device. To Load a preset, use the File -> Load Preset... button, which will give you an option of 6 presets. Preset 1 is the one already loaded at the start of the program, the pink object orbiting somewhat elliptically around the larger teal object. Preset 2 
+When the `app.py` is running, Preset 1 will be loaded an a menu of `Load Preset... | Create Simulation... | Toggle Trails...` will be at the top. To exit the program, use the 'x' button on your device. To Load a preset, use the Load Preset... button, which will give you an option of 6 presets. Preset 1 is the one already loaded at the start of the program. Various presets have various different colors and sizes and other starting paramters pre-selected that result in somewhat stable orbits. 
 
-### **Usage**
 
-When `project.py` is open, **Preset 1** will be loaded, and a menu bar appears at the top with:
-
--   **File**
-    
--   **Options**
-    
-
-#### **Exiting the Program**
-
-You can exit the simulator using either:
-
--   `File -> Exit`
-    
--   The window’s close button (`X`)
     
 
 #### **Loading Presets**
 
 To load a preset:
 
--   Go to `File -> Load Preset...`
+-   Go to `Load Preset...`
     
 -   Choose one of the six available presets
     
@@ -62,7 +58,7 @@ Preset 1 is the default preset shown at startup. Each preset simply provides a d
 
 To create your own simulation:
 
--   Go to `Options -> Create Simulation`
+-   Go to `Create Simulation`
     
 -   A Tkinter window will appear where you can set:
     
@@ -81,13 +77,11 @@ To create your own simulation:
 
 You can toggle orbital trails using:
 
--   `Options -> Toggle Trails`
+-   `Toggle Trails`
     
 
-This adds a color‑gradient trail behind one of the objects.
-#### **Testing**
+This adds a white trail behind one of the objects.
 
-To test project.py, just run `python pytest.py`, and it will run all of the tests.
 
 ##### 5. Project Structure 
 ```
