@@ -88,13 +88,13 @@ This adds a white trail behind one of the objects.
 Project Structure -> 
 
 (Folder) src
-   ---> main.py - Where the whole menu system, presets, custom simulation, and orbital simulator code is located 
-   ---> app.py - Like week 5's pytest exercises where we need to test the functions inside of the program
-   ---> PlanetClass.py - what python packages you need installed 
-   ---> PlanetColors.py - Description of everything
-   ---> Physics.py - It opens project.py , and keeps the console open afterwards so that you can read any errors that might occur
-   ---> Presets.py - A copy of this same Project Structure definition
-   ---> Renderer.py - This is for testing the program.
-   ---> font.png - 
+   ---> main.py - Entry point that runs the Ursina simulation/render loop, handles planet trails, and drives the top menu bar
+   ---> app.py - Sets up venv, installs dependencies, and launches app
+   ---> PlanetClass.py - Defines the Planet class storing position, velocity, mass, radius, and color with getters/setters
+   ---> PlanetColors.py - Stores RGB color definitions and a helper to look up color names from RGB values
+   ---> Physics.py - Calculates distances and gravitational forces (with softening), updates planet velocities, and steps positions
+   ---> Presets.py - Defines six predefined two-planet configurations with preset positions, velocities, masses, radii, and colors
+   ---> Renderer.py - Custom 2D framebuffer renderer for shapes, bitmap text, coordinate conversion, and mouse input
+   ---> font.png - The font image file used to render text inside the main window.
    
           
