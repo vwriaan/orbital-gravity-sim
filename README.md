@@ -87,13 +87,14 @@ This adds a white trail behind one of the objects.
 ```
 Project Structure -> 
 
-(Folder) FinalProject 
-   ---> project.py - Where the whole menu system, presets, custom simulation, and orbital simulator code is located 
-   ---> test_project.py - Like week 5's pytest exercises where we need to test the functions inside of the program
-   ---> requirements.txt - what python packages you need installed 
-   ---> README.md - Description of everything
-   ---> start.bat - It opens project.py , and keeps the console open afterwards so that you can read any errors that might occur
-   ---> Struct.txt - A copy of this same Project Structure definition
-   ---> pytest.py - This is for testing the program.
+(Folder) src
+   ---> main.py - Where the whole menu system, presets, custom simulation, and orbital simulator code is located 
+   ---> app.py - Like week 5's pytest exercises where we need to test the functions inside of the program
+   ---> PlanetClass.py - what python packages you need installed 
+   ---> PlanetColors.py - Description of everything
+   ---> Physics.py - It opens project.py , and keeps the console open afterwards so that you can read any errors that might occur
+   ---> Presets.py - A copy of this same Project Structure definition
+   ---> Renderer.py - This is for testing the program.
+   ---> font.png - 
    
           
